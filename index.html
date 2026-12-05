@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Motivation — Quote Generator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FFFBEB; padding: 20px; font-family: Georgia, 'Times New Roman', serif; color: #451A03; }
+  .card { max-width: 560px; width: 100%; background: #FFFDF5; border: 2px solid #F59E0B; border-radius: 18px; padding: 36px 30px; text-align: center; box-shadow: 0 16px 40px rgba(146,64,14,.15); }
+  h1 { font-size: 22px; color: #B45309; margin-bottom: 20px; letter-spacing: 1px; }
+  #quote { font-size: 25px; line-height: 1.5; min-height: 110px; }
+  #author { margin: 14px 0 24px; font-style: italic; opacity: .75; font-family: Arial, sans-serif; font-size: 15px; }
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-family: Arial, sans-serif; }
+  button, a.btn { border: none; cursor: pointer; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: bold; font-size: 15px; }
+  .main { background: #F59E0B; color: #451A03; }
+  .ghost { background: transparent; border: 2px solid #F59E0B; color: #92400E; }
+  .msg { min-height: 20px; margin-top: 12px; font-family: Arial, sans-serif; font-size: 14px; color: #15803D; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>AAJ KI PRERNA</h1>
+  <p id="quote"></p>
+  <p id="author"></p>
+  <div class="buttons">
+    <button class="main" onclick="newQuote()">Naya Quote</button>
+    <button class="ghost" onclick="copyQuote()">Copy Karo</button>
+    <a class="btn ghost" id="shareBtn" href="#" target="_blank">WhatsApp Par Bhejo</a>
+  </div>
+  <p class="msg" id="msg"></p>
+</main>
+<script>
+  // Quotes ki list (array) — apne quotes yahan add kar sakte ho
+  const quotes = [
+    { text: "Chhota kadam roz uthao, manzil apne aap paas aayegi.", author: "Daily Reminder" },
+    { text: "Seekhna band matlab aage badhna band. Roz kuch naya seekho.", author: "Daily Reminder" },
+    { text: "Galti se daro mat, galti hi sabse achhi teacher hai.", author: "Daily Reminder" },
+    { text: "Jo kaam aaj kar sakte ho, use kal par mat talo.", author: "Daily Reminder" },
+    { text: "Mehnat ka koi shortcut nahi hota, lekin mehnat kabhi bekaar nahi jaati.", author: "Daily Reminder" },
+    { text: "Apne aap ko kal se behtar banao, kisi aur se muqabla mat karo.", author: "Daily Reminder" },
+    { text: "Mushkil samay me rukna nahi, raasta badalna seekho.", author: "Daily Reminder" },
+    { text: "Sapna bada rakho, lekin pehla kadam aaj hi uthao.", author: "Daily Reminder" }
+  ];
+  let current = 0;
+  function newQuote() {
+    // Random number se ek quote chuna jata hai
+    current = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").textContent = '"' + quotes[current].text + '"';
+    document.getElementById("author").textContent = "— " + quotes[current].author;
+    document.getElementById("shareBtn").href =
+      "https://wa.me/?text=" + encodeURIComponent(quotes[current].text);
+    document.getElementById("msg").textContent = "";
+  }
+  function copyQuote() {
+    navigator.clipboard.writeText(quotes[current].text);
+    document.getElementById("msg").textContent = "Quote copy ho gaya!";
+  }
+  newQuote();
+</script>
+</body>
+</html>
